@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16
+    container_name: job_scheduler_db
+    restart: always
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: greipi7
+      POSTGRES_DB: job_scheduler
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
+
+  api:
+    build: .
+    container_name: job_scheduler_api
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: greipi7
+      DB_NAME: job_scheduler
+    ports:
+      - "3000:3000"
+    command: node dist/apps/api-server/index.js
+
+  worker:
+    build: .
+    container_name: job_scheduler_worker
+    depends_on:
+      - postgres
+    environment:
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: postgres
+      DB_PASSWORD: greipi7
+      DB_NAME: job_scheduler
+    command: node dist/apps/worker/index.js
+
+volumes:
+  postgres_data:

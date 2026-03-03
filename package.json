@@ -1,0 +1,37 @@
+{
+  "name": "distributed-job-scheduler",
+  "version": "1.0.0",
+  "description": "Distributed Job Scheduler with PostgreSQL and Worker-based execution",
+  "main": "dist/apps/api-server/index.js",
+  "type": "commonjs",
+  "scripts": {
+    "build": "tsc",
+    "start:api": "node dist/apps/api-server/index.js",
+    "start:worker": "node dist/apps/workers/index.js",
+    "test": "npm run build && jest"
+  },
+  "keywords": [
+    "distributed-systems",
+    "job-scheduler",
+    "nodejs",
+    "postgresql",
+    "backend"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "dotenv": "^17.3.1",
+    "express": "^5.2.1",
+    "pg": "^8.17.2"
+  },
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/jest": "^30.0.0",
+    "@types/node": "^25.0.8",
+    "@types/pg": "^8.16.0",
+    "jest": "^30.2.0",
+    "nodemon": "^3.1.11",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.9.3"
+  }
+}
